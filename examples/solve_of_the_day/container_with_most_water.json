@@ -1,0 +1,24 @@
+{
+  "title": "Container With Most Water",
+  "difficulty": "Medium",
+  "source": "Two Pointers (LeetCode 11)",
+  "language": "python",
+  "filename": "container_with_most_water.py",
+  "problem": "Given wall heights, pick two lines that hold the most water between them.",
+  "insight": "Start wide, then always move the shorter wall inward.",
+  "approach": ["Put one pointer at each end", "Area is the shorter wall times the width", "Move whichever wall is shorter"],
+  "code": "def max_area(height):\n    left, right = 0, len(height) - 1\n    best = 0\n    while left < right:\n        h = min(height[left], height[right])\n        best = max(best, h * (right - left))\n        if height[left] < height[right]:\n            left += 1\n        else:\n            right -= 1\n    return best",
+  "complexity": "O(n) time, O(1) space",
+  "complexity_note": "down from checking every pair",
+  "verdict": "One pass. Accepted.",
+  "voice": "en-US-AvaNeural",
+  "rate": "+6%",
+  "narration": {
+    "intro": "Solve of the day. Container With Most Water. You have a row of vertical walls, and you want to pick two of them that trap the most water between them.",
+    "problem": "The obvious move is to try every pair of walls and measure each one. That works, but with n walls you check n squared pairs, and that gets slow fast.",
+    "approach": "Here is the trick. Put one finger at each end, as wide as possible. The water you can hold is limited by the shorter wall, so move the shorter one inward and hope for something taller.",
+    "code": "We track a left and a right pointer. Each step we take the shorter of the two walls, multiply by the width between them, and keep the best area seen. Then we step the shorter wall inward and repeat until the pointers meet.",
+    "complexity": "That takes us from quadratic time down to linear time, with just a handful of variables and no extra memory.",
+    "outro": "Widest first, then squeeze toward the tallest. Accepted."
+  }
+}

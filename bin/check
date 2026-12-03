@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Runs the test suite, which is all offline. Exits 0 when everything passes
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+echo "bin/check: python -m pytest -q"
+python -m pytest -q

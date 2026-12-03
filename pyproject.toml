@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distillr"
+version = "0.1.1"
+description = "Self-hosted daily digest and video studio for research papers, competitive programming, and CTF solving."
+readme = "README.md"
+license = { text = "CC-BY-NC-4.0" }
+authors = [{ name = "Jackson Stephens" }]
+requires-python = ">=3.10"
+keywords = ["digest", "arxiv", "research", "newsletter", "ollama", "llm", "self-hosted"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: Other/Proprietary License",
+  "Operating System :: OS Independent",
+  "Topic :: Text Processing",
+]
+# The base install has NO required third-party dependencies, it runs on the
+# standard library. Optional extras add media rendering.
+dependencies = []
+
+[project.optional-dependencies]
+media = ["Pillow>=10.0"]
+# The paper-of-the-day reel: PDF rasterization + neural voiceover. Also needs the
+# `ffmpeg` binary on PATH (not a pip package).
+video = ["Pillow>=10.0", "PyMuPDF>=1.24", "numpy>=1.24", "edge-tts>=6.1"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/JKSNS/distillr"
+Issues = "https://github.com/JKSNS/distillr/issues"
+
+[project.scripts]
+distillr = "distillr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["distillr*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

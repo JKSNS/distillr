@@ -1,0 +1,27 @@
+{
+  "title": "Maximum Subarray",
+  "difficulty": "Medium",
+  "source": "Kadane's Algorithm (LeetCode 53)",
+  "language": "python",
+  "filename": "max_subarray.py",
+  "problem": "Given a list of numbers, find the contiguous run with the largest sum.",
+  "insight": "At each step, extend the run or start fresh, whichever is larger.",
+  "approach": [
+    "Walk left to right, tracking the best run ending here.",
+    "cur = max(x, cur + x): extend, or restart at x.",
+    "best just remembers the largest cur you have seen."
+  ],
+  "code": "def max_subarray(nums):\n    best = cur = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",
+  "complexity": "O(n) time, O(1) space",
+  "complexity_note": "down from the O(n squared) brute force",
+  "verdict": "One pass. Accepted.",
+  "voice": "en-US-AvaNeural",
+  "narration": {
+    "intro": "Solve of the day. Maximum Subarray. Given a list of numbers, find the contiguous run with the largest sum. Simple to state, easy to get slow.",
+    "problem": "The naive way checks every possible subarray. That is order n squared work, and on a big array it crawls.",
+    "approach": "Here is the one idea. Walk left to right, and at each number ask a single question. Is it better to extend the run so far, or start fresh from here? Then just remember the best sum you have ever seen.",
+    "code": "In code it is one loop. cur is the larger of this number, or this number plus cur. best keeps the maximum. Two lines of logic.",
+    "complexity": "One pass, constant memory. Order n time, order one space. From quadratic to linear.",
+    "outro": "Extend or restart, and never forget your best. That is Kadane. Accepted."
+  }
+}

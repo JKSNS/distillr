@@ -1,0 +1,16 @@
+# Starts distillr.service at 07:00 local time every day. With Persistent=true, a run
+# missed while the machine was off happens at the next boot
+#
+# To enable it
+#   systemctl --user enable --now distillr.timer
+#   systemctl --user list-timers distillr.timer
+
+[Unit]
+Description=Run distillr daily
+
+[Timer]
+OnCalendar=*-*-* 07:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

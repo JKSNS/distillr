@@ -1,0 +1,5 @@
+# Runs distillr every day at 07:00 local time through examples/cron/run-daily.sh, which
+# loads .env and logs to run.log. Change the paths to where you cloned distillr, then
+# install it with `crontab examples/cron/distillr.cron` or paste the line into `crontab -e`
+
+0 7 * * * ~/distillr/examples/cron/run-daily.sh >> ~/distillr/run.log 2>&1

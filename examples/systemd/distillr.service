@@ -1,0 +1,21 @@
+# A user service that runs distillr once and exits; distillr.timer runs it daily
+#
+# To install it for your user
+#   mkdir -p ~/.config/systemd/user
+#   cp distillr.service distillr.timer ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now distillr.timer
+#
+# Change WorkingDirectory and ExecStart to match your checkout
+
+[Unit]
+Description=distillr daily tech digest
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/distillr
+# Loads your .env settings when the file exists
+EnvironmentFile=-%h/distillr/.env
+ExecStart=/usr/bin/env distillr run --deliver file,discord

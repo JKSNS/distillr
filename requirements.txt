@@ -1,0 +1,11 @@
+# distillr runs on the Python standard library alone, this file is only the
+# OPTIONAL media extra. For text-only digests you need nothing here.
+#
+#   pip install -e .            # core, no dependencies
+#   pip install -e .[media]     # + PNG cards (Pillow)
+#   pip install -e .[dev]       # + pytest, ruff
+#
+# mp4 rendering additionally needs the `ffmpeg` binary on your PATH (not a pip
+# package): e.g. `apt install ffmpeg` or `brew install ffmpeg`.
+
+Pillow>=10.0

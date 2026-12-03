@@ -1,0 +1,24 @@
+{
+  "title": "Product of Array Except Self",
+  "difficulty": "Medium",
+  "source": "Prefix and Suffix (LeetCode 238)",
+  "language": "python",
+  "filename": "product_of_array_except_self.py",
+  "problem": "Return an array where each slot is the product of all the others, no division.",
+  "insight": "Each answer is the product to its left times the product to its right.",
+  "approach": ["Sweep left, storing the running product before each slot", "Sweep right, multiplying in the product after each slot", "No division needed"],
+  "code": "def product_except_self(nums):\n    n = len(nums)\n    out = [1] * n\n    prefix = 1\n    for i in range(n):\n        out[i] = prefix\n        prefix *= nums[i]\n    suffix = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= suffix\n        suffix *= nums[i]\n    return out",
+  "complexity": "O(n) time, O(1) extra space",
+  "complexity_note": "down from a product per element",
+  "verdict": "Two sweeps. Accepted.",
+  "voice": "en-US-AvaNeural",
+  "rate": "+6%",
+  "narration": {
+    "intro": "Solve of the day. Product of Array Except Self. For every position, you want the product of all the other numbers, and you are not allowed to use division.",
+    "problem": "The naive way is to walk the whole array for each slot and multiply everything except that one. That is a product per element, so the work grows like n squared.",
+    "approach": "The key idea is that each answer is just the product of everything to its left times the product of everything to its right. So we build those two running products as we go.",
+    "code": "First we sweep left to right, and store the running product of everything before each slot. Then we sweep right to left, multiplying in the running product of everything after each slot. The output array doubles as our scratch space.",
+    "complexity": "That brings us from quadratic time down to linear time, using only a couple of running totals for extra space.",
+    "outro": "Left products, then right products, no division in sight. Accepted."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "arxiv_id": "2606.11182",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "figure_headline": "As tasks pile on, prior methods forget. EEVEE keeps its gains.",
+  "figure_callout": "+24.32 points over DeepSeek-V3.2, up to 48.2% over prior SOTA.",
+  "figure_crop": [0.0957, 0.5564, 0.9318, 0.7612],
+  "segments": [
+    { "text": "Paper of the day. EEVEE, from Shanghai Jiao Tong and Princeton, asks a hard question. Can an AI agent keep learning after it ships, in the messy real world, without ever touching its weights?" },
+    { "text": "Most test-time methods only handle one dataset at a time. But real deployments face a stream of mixed tasks, drawn from many domains at once, and that cross-dataset interference breaks them." },
+    { "text": "EEVEE adds a router. It sorts each incoming task into a cluster, then hands it the right prompt configuration. A co-evolution loop then trains the router and the prompts together, in interleaved phases, so neither one gets ahead of the other." },
+    { "text": "The payoff shows up as tasks pile on. Where prior methods like G E P A and A C E lose ground and forget, EEVEE holds onto its gains. It lifts average multi-benchmark scores by up to twenty four points, and beats the state of the art by as much as forty eight percent." },
+    { "text": "The bigger bet: agents that adapt on the fly, to whatever the world sends next, with no training run. Full paper linked on arXiv." }
+  ]
+}

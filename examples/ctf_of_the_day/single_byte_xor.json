@@ -1,0 +1,36 @@
+{
+  "name": "Single-Byte XOR",
+  "category": "crypto",
+  "difficulty": "Easy",
+  "voice": "en-US-AriaNeural",
+  "rate": "+6%",
+  "scenario": "A short hex blob that was encrypted by XOR-ing every byte with one secret key from 0 to 255.",
+  "steps": [
+    {
+      "title": "Recon",
+      "body": "We get a hex string and a hint that one repeating byte is the key.",
+      "code": "$ cat cipher.txt\n2e2b2a3b6e2c393b2e762b3b3f2e762a3f3c\n$ python3 -c \"print(len(bytes.fromhex(open('cipher.txt').read().strip())))\"\n18"
+    },
+    {
+      "title": "The bug",
+      "body": "Only 256 keys exist, so we can just try them all.",
+      "code": "ct = bytes.fromhex(open('cipher.txt').read().strip())\n# a single byte has only 256 possible values\n# brute force is trivial: try every key and read the output\nfor key in range(256):\n    pt = bytes(b ^ key for b in ct)\n    print(key, pt)"
+    },
+    {
+      "title": "The exploit",
+      "body": "Keep the candidate that decodes to printable text.",
+      "code": "for key in range(256):\n    pt = bytes(b ^ key for b in ct)\n    if all(32 <= c < 127 for c in pt):\n        print(hex(key), pt.decode())\n# 0x5a b'flag{x0r_1s_n0t_crypt0}'"
+    }
+  ],
+  "flag": "flag{x0r_1s_n0t_crypt0}",
+  "takeaway": "A single-byte key has only 256 options, so XOR with a short key is obfuscation, not encryption.",
+  "narration": {
+    "intro": "CTF solve of the day. Single Byte X O R. This is a beginner crypto challenge that shows why a tiny key is no protection at all.",
+    "setup": "We are handed a short blob of hex. The hint tells us it was scrambled by X O R ing every byte with one secret key, a single value between zero and two hundred fifty five.",
+    "step0": "First, recon. We read the hex string and confirm it is only eighteen bytes long. Small message, single byte key, this is going to be quick.",
+    "step1": "Here is the weakness. A single byte can only be one of two hundred fifty six values. That is a tiny space, so instead of being clever we can simply try every possible key.",
+    "step2": "To exploit it we loop over all two hundred fifty six keys, X O R the ciphertext with each one, and keep the result that decodes to clean printable text. Only the correct key produces readable words.",
+    "flag": "Key five A gives us the answer. Flag, X O R is not crypto.",
+    "outro": "The takeaway is that a single byte key has only two hundred fifty six options. X O R with a short key is obfuscation, not real encryption."
+  }
+}
